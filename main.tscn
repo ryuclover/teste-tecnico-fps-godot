@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://wuov3qqkqij8" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://wuov3qqkqij8" path="res://characters/player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://main.gd" id="2_main"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
@@ -36,8 +36,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 [node name="PontosLabel" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 180.0
+offset_right = 220.0
 offset_bottom = 55.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "Pontos: 0"
 
