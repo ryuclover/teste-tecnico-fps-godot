@@ -1,6 +1,7 @@
 class_name Main
 extends Node3D
 
+
 const CENA_INIMIGO: PackedScene = preload("res://characters/enemy/enemy.tscn")
 const PONTOS_POR_ABATE: int = 50
 const SPAWN_TEMPO_MIN: float = 1.5

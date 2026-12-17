@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
+
 const ALTURA_CABECA_NORMAL: float = 1.6
 const ALTURA_CABECA_AGACHADO: float = 0.9
 const ALTURA_COLISAO_NORMAL: float = 2.0

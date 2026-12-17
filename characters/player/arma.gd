@@ -1,6 +1,7 @@
 class_name Arma
 extends MeshInstance3D
 
+
 const FEIXE_DURACAO: float = 0.05
 
 var _tiro_id: int = 0

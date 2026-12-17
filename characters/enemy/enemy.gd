@@ -1,6 +1,7 @@
 class_name Enemy
 extends CharacterBody3D
 
+
 signal morreu
 
 const FLASH_MORTE_DURACAO: float = 0.08
