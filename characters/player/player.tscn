@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://wuov3qqkqij8"]
+
+[ext_resource type="Script" uid="uid://duft28gepd4yh" path="res://characters/player/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b0b3m4vv7n4f1" path="res://characters/player/arma.gd" id="2_onrkg"]
+[ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Male_FullBody.gltf" id="3_modelo"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/gunshot.ogg" id="4_som"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fdm2o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fdm2o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3c2fn"]
+
+[node name="player" type="CharacterBody3D" unique_id=718928813 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43794334, 0)
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1721687567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fdm2o")
+
+[node name="head" type="Node3D" parent="." unique_id=2014106286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.25)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=2135099650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004693985, -2.3841858e-07, -0.020920217)
+
+[node name="arma" type="MeshInstance3D" parent="head/Camera3D" unique_id=537525227]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 0.25, -0.20000005, -0.45)
+mesh = SubResource("BoxMesh_fdm2o")
+script = ExtResource("2_onrkg")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="head/Camera3D/arma"]
+stream = ExtResource("4_som")
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=403927185]
+target_position = Vector3(0, 0, -50)
+
+[node name="tiro" type="MeshInstance3D" parent="head/Camera3D/RayCast3D" unique_id=223540677]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 50, 0.25, -0.2, -25.7)
+visible = false
+mesh = SubResource("BoxMesh_3c2fn")
+
+[node name="Modelo" parent="." instance=ExtResource("3_modelo")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
