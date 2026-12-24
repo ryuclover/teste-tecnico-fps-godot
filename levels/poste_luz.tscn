@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/poste_luz.gd" id="1_poste"]
+[ext_resource type="PackedScene" path="res://assets/city/StreetLights.gltf" id="2_modelo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lampada"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.84, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.5, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_lampada"]
+size = Vector3(0.45, 0.14, 0.85)
+
+[node name="PosteLuz" type="Node3D"]
+script = ExtResource("1_poste")
+
+[node name="Modelo" parent="." instance=ExtResource("2_modelo")]
+
+[node name="Lampada" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.28, 2.35)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_lampada")
+mesh = SubResource("BoxMesh_lampada")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 6.18, 2.35)
+light_color = Color(1, 0.82, 0.5, 1)
+light_energy = 5.5
+spot_range = 19.0
+spot_attenuation = 1.25
+spot_angle = 60.0
+spot_angle_attenuation = 0.7

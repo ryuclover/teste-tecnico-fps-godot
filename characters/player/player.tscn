@@ -4,12 +4,34 @@
 [ext_resource type="Script" uid="uid://b0b3m4vv7n4f1" path="res://characters/player/arma.gd" id="2_onrkg"]
 [ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Male_FullBody.gltf" id="3_modelo"]
 [ext_resource type="AudioStream" path="res://assets/sfxs/gunshot.ogg" id="4_som"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/pistola.gltf" id="5_pistola"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/submetralhadora.gltf" id="6_smg"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/shotgun.gltf" id="7_shotgun"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/weapon_switch.ogg" id="8_switch"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/footstep.ogg" id="9_passo"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/player_hurt.ogg" id="10_dano"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fdm2o"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_fdm2o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feixe"]
+albedo_color = Color(1, 0.85, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.78, 0.3, 1)
+emission_energy_multiplier = 4.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_3c2fn"]
+material = SubResource("StandardMaterial3D_feixe")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muzzle"]
+albedo_color = Color(1, 0.9, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.25, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_muzzle"]
+material = SubResource("StandardMaterial3D_muzzle")
+radius = 0.06
+height = 0.12
 
 [node name="player" type="CharacterBody3D" unique_id=718928813 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43794334, 0)
@@ -23,23 +45,77 @@ shape = SubResource("CapsuleShape3D_fdm2o")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.25)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=2135099650]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004693985, -2.3841858e-07, -0.020920217)
+fov = 75.0
 
-[node name="arma" type="MeshInstance3D" parent="head/Camera3D" unique_id=537525227]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 0.25, -0.20000005, -0.45)
-mesh = SubResource("BoxMesh_fdm2o")
+[node name="Lanterna" type="SpotLight3D" parent="head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.08, -0.1)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 3.2
+spot_range = 24.0
+spot_attenuation = 1.15
+spot_angle = 36.0
+spot_angle_attenuation = 0.8
+
+[node name="arma" type="Node3D" parent="head/Camera3D" unique_id=537525227 node_paths=PackedStringArray("raycast", "tiro", "dono", "camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.04, -0.08)
 script = ExtResource("2_onrkg")
+raycast = NodePath("../RayCast3D")
+tiro = NodePath("../RayCast3D/tiro")
+dono = NodePath("../../..")
+camera = NodePath("..")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="head/Camera3D/arma"]
 stream = ExtResource("4_som")
 
+[node name="SomTroca" type="AudioStreamPlayer" parent="head/Camera3D/arma"]
+stream = ExtResource("8_switch")
+
+[node name="BracosPlayer" parent="head/Camera3D/arma" instance=ExtResource("3_modelo")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -1.48, 0.22)
+
+[node name="SuporteArma" type="Node3D" parent="head/Camera3D/arma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.16, -0.35)
+
+[node name="Pistola" parent="head/Camera3D/arma/SuporteArma" instance=ExtResource("5_pistola")]
+transform = Transform3D(-0.42, 0, -3.67176e-08, 0, 0.42, 0, 3.67176e-08, 0, -0.42, 0, 0, 0)
+
+[node name="Submetralhadora" parent="head/Camera3D/arma/SuporteArma" instance=ExtResource("6_smg")]
+visible = false
+transform = Transform3D(-0.62, 0, -5.42021e-08, 0, 0.62, 0, 5.42021e-08, 0, -0.62, 0, -0.02, -0.04)
+
+[node name="Shotgun" parent="head/Camera3D/arma/SuporteArma" instance=ExtResource("7_shotgun")]
+visible = false
+transform = Transform3D(-0.82, 0, -7.16867e-08, 0, 0.82, 0, 7.16867e-08, 0, -0.82, 0, -0.02, -0.08)
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="head/Camera3D/arma/SuporteArma"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.38)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_muzzle")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="head/Camera3D/arma/SuporteArma"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.45)
+light_color = Color(1, 0.75, 0.35, 1)
+light_energy = 4.0
+omni_range = 7.0
+
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=403927185]
 target_position = Vector3(0, 0, -50)
+collide_with_areas = true
 
 [node name="tiro" type="MeshInstance3D" parent="head/Camera3D/RayCast3D" unique_id=223540677]
-transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 50, 0.25, -0.2, -25.7)
+transform = Transform3D(0.014, 0, 0, 0, 0.014, 0, 0, 0, 50, 0.22, -0.16, -25.8)
 visible = false
+cast_shadow = 0
 mesh = SubResource("BoxMesh_3c2fn")
+
+[node name="SomPassos" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_passo")
+volume_db = -8.0
+
+[node name="SomDano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_dano")
 
 [node name="Modelo" parent="." instance=ExtResource("3_modelo")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

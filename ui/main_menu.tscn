@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://levels/poste_luz.tscn" id="2_poste"]
+[ext_resource type="PackedScene" path="res://assets/city/Vehicle_Pickup_Armored.gltf" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-a.glb" id="4_ba"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-skyscraper-a.glb" id="5_bsa"]
+[ext_resource type="PackedScene" path="res://assets/city/TrafficBarrier_1.gltf" id="6_barrier"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/Concrete049_1K-JPG_Color.jpg" id="7_chao_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/Concrete049_1K-JPG_NormalGL.jpg" id="8_chao_norm"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/ui_click.ogg" id="9_click"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/ui_hover.ogg" id="10_hover"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
+sky_top_color = Color(0.015, 0.025, 0.06, 1)
+sky_horizon_color = Color(0.06, 0.08, 0.14, 1)
+ground_bottom_color = Color(0.01, 0.015, 0.03, 1)
+ground_horizon_color = Color(0.04, 0.05, 0.09, 1)
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("ProceduralSkyMaterial_menu")
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+ambient_light_source = 2
+ambient_light_color = Color(0.1, 0.14, 0.22, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.65
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.05, 0.07, 0.13, 1)
+fog_density = 0.025
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asfalto"]
+albedo_color = Color(0.45, 0.48, 0.52, 1)
+albedo_texture = ExtResource("7_chao_col")
+normal_enabled = true
+normal_texture = ExtResource("8_chao_norm")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 34.0
+content_margin_top = 34.0
+content_margin_right = 34.0
+content_margin_bottom = 34.0
+bg_color = Color(0.04, 0.06, 0.1, 0.84)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.58, 0.2, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.15, 0.22, 0.9)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.42, 0.56, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.92, 0.5, 0.16, 0.95)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7, 0.34, 0.1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.04, 0.06, 0.1, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.36, 0.48, 0.55)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Fundo3D" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Fundo3D"]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="CenaFundo" type="Node3D" parent="Fundo3D/SubViewport"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Fundo3D/SubViewport/CenaFundo"]
+environment = SubResource("Environment_menu")
+
+[node name="Lua" type="DirectionalLight3D" parent="Fundo3D/SubViewport/CenaFundo"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 12, 0)
+light_color = Color(0.55, 0.68, 0.95, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="Chao" type="CSGBox3D" parent="Fundo3D/SubViewport/CenaFundo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_asfalto")
+
+[node name="Pickup" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("3_pickup")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -2.5, 0, -5.0)
+
+[node name="Barreira" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("6_barrier")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.2, 0, -3.5)
+
+[node name="Poste1" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("2_poste")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.5, 0, -5.5)
+piscar = true
+sombra_ativa = true
+
+[node name="Poste2" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("2_poste")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -9.0)
+
+[node name="Predio1" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("4_ba")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -12, 0, -19)
+
+[node name="Predio2" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("5_bsa")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, 2, 0, -23)
+
+[node name="Predio3" parent="Fundo3D/SubViewport/CenaFundo" instance=ExtResource("4_ba")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, 16, 0, -18)
+
+[node name="CameraFundo" type="Camera3D" parent="Fundo3D/SubViewport/CenaFundo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 7.5)
+fov = 65.0
+
+[node name="Escurecimento" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.06, 0.32)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="MenuCard" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Layout/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Layout/MenuCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 0.99, 1)
+theme_override_font_sizes/font_size = 46
+text = "jogo teste"
+
+[node name="Separador" type="HSeparator" parent="Layout/MenuCard/VBox"]
+layout_mode = 2
+
+[node name="NewGameButton" type="Button" parent="Layout/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "New Game"
+
+[node name="QuitButton" type="Button" parent="Layout/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Quit"
+
+[node name="ControlesCard" type="PanelContainer" parent="Layout"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_controls")
+
+[node name="VBox" type="VBoxContainer" parent="Layout/ControlesCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Titulo" type="Label" parent="Layout/ControlesCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.6, 0.22, 1)
+theme_override_font_sizes/font_size = 13
+text = "CONTROLES"
+
+[node name="Lista" type="Label" parent="Layout/ControlesCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "WASD: Mover  |  Mouse: Olhar
+LMB: Atirar  |  RMB: Mirar
+1 / 2 / 3 / Scroll: Trocar Arma
+Espaço: Pular  |  Shift: Agachar  |  ESC: Pausar"
+
+[node name="SomClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_click")
+
+[node name="SomHover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_hover")
+volume_db = -8.0
