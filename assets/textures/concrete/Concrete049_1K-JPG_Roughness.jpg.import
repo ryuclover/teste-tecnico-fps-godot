@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyu6l30nhxlaq"
-path.s3tc="res://.godot/imported/T_Superhero_Female_Dark_BaseColor.png-007de1de7fecc8e0c6e7b7934a43a0d6.s3tc.ctex"
+uid="uid://pqiiigttguc5"
+path.s3tc="res://.godot/imported/Concrete049_1K-JPG_Roughness.jpg-a2efaabce1289391116079fef8f66784.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personagens/T_Superhero_Female_Dark_BaseColor.png"
-dest_files=["res://.godot/imported/T_Superhero_Female_Dark_BaseColor.png-007de1de7fecc8e0c6e7b7934a43a0d6.s3tc.ctex"]
+source_file="res://assets/textures/concrete/Concrete049_1K-JPG_Roughness.jpg"
+dest_files=["res://.godot/imported/Concrete049_1K-JPG_Roughness.jpg-a2efaabce1289391116079fef8f66784.s3tc.ctex"]
 
 [params]
 

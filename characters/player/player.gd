@@ -2,6 +2,10 @@ class_name Player
 extends CharacterBody3D
 
 
+signal vida_alterada(nova_vida: int)
+signal morreu
+
+const VIDA_MAXIMA: int = 100
 const ALTURA_CABECA_NORMAL: float = 1.6
 const ALTURA_CABECA_AGACHADO: float = 0.9
 const ALTURA_COLISAO_NORMAL: float = 2.0
@@ -15,6 +19,7 @@ var desacelerar: float = 18.0
 var forca_pulo: float = 6.0
 var gravidade: float = 12.0
 var sensibilidade: float = 0.003
+var vida: int = VIDA_MAXIMA
 
 @onready var head: Node3D = $head
 @onready var colisao: CollisionShape3D = $CollisionShape3D
@@ -25,13 +30,6 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-	var mouse_solto: bool = Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE
-	if event is InputEventMouseButton and event.pressed and mouse_solto:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
 	var mouse_preso: bool = Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and mouse_preso:
 		rotate_y(-event.relative.x * sensibilidade)
@@ -72,3 +70,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = lerp(velocity.z, 0.0, desacelerar * delta)
 
 	move_and_slide()
+
+
+func levar_dano(quantidade: int) -> void:
+	if vida <= 0:
+		return
+	vida = max(0, vida - quantidade)
+	vida_alterada.emit(vida)
+	if vida <= 0:
+		morreu.emit()

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://iyup4r8os72y"
-path="res://.godot/imported/Superhero_Female_FullBody.gltf-3755a2e7723e25814b409854afec73e9.scn"
+uid="uid://gwafh5h4p4hv"
+path="res://.godot/imported/shotgun.glb-0622423cc688a48e8785b76e6758b1eb.scn"
 
 [deps]
 
-source_file="res://assets/personagens/Superhero_Female_FullBody.gltf"
-dest_files=["res://.godot/imported/Superhero_Female_FullBody.gltf-3755a2e7723e25814b409854afec73e9.scn"]
+source_file="res://assets/weapons/meshes/shotgun.glb"
+dest_files=["res://.godot/imported/shotgun.glb-0622423cc688a48e8785b76e6758b1eb.scn"]
 
 [params]
 

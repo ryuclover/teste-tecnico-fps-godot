@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5p8pg7el7bsn"
-path.s3tc="res://.godot/imported/T_Superhero_Male_Dark.png-ad9f7c5031cc7cddebbaebbdd670933b.s3tc.ctex"
+path.s3tc="res://.godot/imported/T_Superhero_Male_Dark.png-c8f148d92810f9c6b5502cad06c419e3.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personagens/T_Superhero_Male_Dark.png"
-dest_files=["res://.godot/imported/T_Superhero_Male_Dark.png-ad9f7c5031cc7cddebbaebbdd670933b.s3tc.ctex"]
+source_file="res://assets/characters/meshes/T_Superhero_Male_Dark.png"
+dest_files=["res://.godot/imported/T_Superhero_Male_Dark.png-c8f148d92810f9c6b5502cad06c419e3.s3tc.ctex"]
 
 [params]
 
