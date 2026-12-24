@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://deruwsl6gvgv7"
-path="res://.godot/imported/submetralhadora.glb-10275e13f79b8d9a2fc7e48ad7367adc.scn"
+uid="uid://clkwu27chaaa2"
+path="res://.godot/imported/building-skyscraper-a.glb-14d63248e08d953b81d08bd0c4807530.scn"
 
 [deps]
 
-source_file="res://assets/weapons/meshes/submetralhadora.glb"
-dest_files=["res://.godot/imported/submetralhadora.glb-10275e13f79b8d9a2fc7e48ad7367adc.scn"]
+source_file="res://assets/city/buildings/building-skyscraper-a.glb"
+dest_files=["res://.godot/imported/building-skyscraper-a.glb-14d63248e08d953b81d08bd0c4807530.scn"]
 
 [params]
 

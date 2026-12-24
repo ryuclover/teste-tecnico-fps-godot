@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://gwafh5h4p4hv"
-path="res://.godot/imported/shotgun.glb-0622423cc688a48e8785b76e6758b1eb.scn"
+uid="uid://cctbvxkn1o30l"
+path="res://.godot/imported/TrafficCone_1.gltf-fdb5dae8bec96abfa0aa9f3bc0cb9981.scn"
 
 [deps]
 
-source_file="res://assets/weapons/meshes/shotgun.glb"
-dest_files=["res://.godot/imported/shotgun.glb-0622423cc688a48e8785b76e6758b1eb.scn"]
+source_file="res://assets/city/TrafficCone_1.gltf"
+dest_files=["res://.godot/imported/TrafficCone_1.gltf-fdb5dae8bec96abfa0aa9f3bc0cb9981.scn"]
 
 [params]
 
@@ -39,7 +39,15 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Atlas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/textures/zombie_atlas.tres",
+"use_external/path": "res://assets/textures/zombie_atlas.tres"
+}
+}
+}
 gltf/naming_version=2
-gltf/embedded_image_handling=1
+gltf/embedded_image_handling=0
 gltf/texture_map_mode=1

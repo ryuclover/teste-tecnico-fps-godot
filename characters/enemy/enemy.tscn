@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" path="res://characters/enemy/enemy.gd" id="1_enemy"]
 [ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Male_FullBody.gltf" id="2_modelo"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/hit.ogg" id="3_hit"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/headshot.ogg" id="4_hs"]
+[ext_resource type="AudioStream" path="res://assets/sfxs/zombie_die.ogg" id="5_die"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.42
 height = 1.45
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_head"]
@@ -17,9 +21,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
 shape = SubResource("CapsuleShape3D_enemy")
 
 [node name="HeadHitbox" type="Area3D" parent="." groups=["headshot"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HeadHitbox"]
 shape = SubResource("SphereShape3D_head")
 
 [node name="Modelo" parent="." instance=ExtResource("2_modelo")]
+
+[node name="SomHit" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_hit")
+max_distance = 35.0
+
+[node name="SomHeadshot" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_hs")
+max_distance = 35.0
+
+[node name="SomMorte" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_die")
+max_distance = 35.0

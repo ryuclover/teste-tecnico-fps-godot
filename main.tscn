@@ -9,8 +9,27 @@
 [ext_resource type="Texture2D" path="res://assets/textures/bricks/Bricks101_1K-JPG_NormalGL.jpg" id="7_par_norm"]
 [ext_resource type="Texture2D" path="res://assets/textures/bricks/Bricks101_1K-JPG_Roughness.jpg" id="8_par_rough"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://levels/poste_luz.tscn" id="10_poste"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-a.glb" id="11_ba"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-b.glb" id="12_bb"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-c.glb" id="13_bc"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-d.glb" id="14_bd"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-e.glb" id="15_be"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-skyscraper-a.glb" id="16_bsa"]
+[ext_resource type="PackedScene" path="res://assets/city/buildings/building-skyscraper-b.glb" id="17_bsb"]
+[ext_resource type="PackedScene" path="res://assets/city/Vehicle_Pickup_Armored.gltf" id="18_pickup"]
+[ext_resource type="PackedScene" path="res://assets/city/Container_Green.gltf" id="19_container"]
+[ext_resource type="PackedScene" path="res://assets/city/TrafficBarrier_1.gltf" id="20_barrier"]
+[ext_resource type="PackedScene" path="res://assets/city/Barrel.gltf" id="21_barrel"]
+[ext_resource type="PackedScene" path="res://assets/city/FireHydrant.gltf" id="22_hydrant"]
+[ext_resource type="PackedScene" path="res://assets/city/TrafficCone_1.gltf" id="23_cone"]
+[ext_resource type="PackedScene" path="res://assets/city/TrashBag_1.gltf" id="24_trash"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.015, 0.025, 0.06, 1)
+sky_horizon_color = Color(0.05, 0.07, 0.13, 1)
+ground_bottom_color = Color(0.01, 0.015, 0.03, 1)
+ground_horizon_color = Color(0.04, 0.05, 0.09, 1)
 
 [sub_resource type="Sky" id="Sky_main"]
 sky_material = SubResource("ProceduralSkyMaterial_sky")
@@ -18,9 +37,19 @@ sky_material = SubResource("ProceduralSkyMaterial_sky")
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 2
 sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.11, 0.15, 0.24, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.22
+fog_enabled = true
+fog_light_color = Color(0.04, 0.06, 0.12, 1)
+fog_density = 0.018
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chao"]
+albedo_color = Color(0.45, 0.48, 0.52, 1)
 albedo_texture = ExtResource("3_chao_col")
 roughness_texture = ExtResource("5_chao_rough")
 normal_enabled = true
@@ -29,7 +58,22 @@ uv1_scale = Vector3(0.35, 0.35, 0.35)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calcada"]
+albedo_color = Color(0.68, 0.7, 0.72, 1)
+albedo_texture = ExtResource("3_chao_col")
+roughness_texture = ExtResource("5_chao_rough")
+normal_enabled = true
+normal_texture = ExtResource("4_chao_norm")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_faixa"]
+albedo_color = Color(0.75, 0.62, 0.18, 1)
+roughness = 0.85
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_parede"]
+albedo_color = Color(0.75, 0.72, 0.7, 1)
 albedo_texture = ExtResource("6_par_col")
 roughness_texture = ExtResource("8_par_rough")
 normal_enabled = true
@@ -38,18 +82,117 @@ uv1_scale = Vector3(0.35, 0.35, 0.35)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caixa"]
-albedo_color = Color(0.55, 0.4, 0.26, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moldura"]
+albedo_color = Color(0.18, 0.19, 0.22, 1)
+metallic = 0.6
+roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_porta"]
-albedo_color = Color(0.03, 0.03, 0.04, 1)
+albedo_color = Color(0.01, 0.01, 0.015, 1)
 roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beacon"]
+albedo_color = Color(1, 0.2, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.18, 0.12, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_beacon"]
+size = Vector3(0.5, 0.16, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(2.4, 1.8, 5.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_container"]
+size = Vector3(5.6, 2.6, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barreira"]
+size = Vector3(1.5, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barril"]
+size = Vector3(0.7, 1.14, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_card"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.06, 0.1, 0.72)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.58, 0.2, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.12, 0.14, 0.18, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+resource_local_to_scene = true
+bg_color = Color(0.25, 0.82, 0.42, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go_card"]
+content_margin_left = 32.0
+content_margin_top = 26.0
+content_margin_right = 32.0
+content_margin_bottom = 26.0
+bg_color = Color(0.05, 0.04, 0.06, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.24, 0.2, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.16, 0.22, 0.95)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.46, 0.58, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.92, 0.5, 0.16, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Main" type="Node3D"]
 script = ExtResource("2_main")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 12, 0)
+light_color = Color(0.55, 0.68, 0.95, 1)
+light_energy = 0.28
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -58,130 +201,494 @@ environment = SubResource("Environment_main")
 [node name="Chao" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
-size = Vector3(30, 1, 30)
+size = Vector3(34, 1, 34)
 material = SubResource("StandardMaterial3D_chao")
 
 [node name="Mapa" type="Node3D" parent="."]
 
-[node name="ParedeNorte" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -15)
+[node name="CalcadaOeste" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.06, 0)
 use_collision = true
-size = Vector3(30, 5, 1)
+size = Vector3(5, 0.12, 32)
+material = SubResource("StandardMaterial3D_calcada")
+
+[node name="CalcadaLeste" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.06, 0)
+use_collision = true
+size = Vector3(5, 0.12, 32)
+material = SubResource("StandardMaterial3D_calcada")
+
+[node name="Faixa1" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -9)
+size = Vector3(0.3, 0.02, 3.2)
+material = SubResource("StandardMaterial3D_faixa")
+
+[node name="Faixa2" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -3)
+size = Vector3(0.3, 0.02, 3.2)
+material = SubResource("StandardMaterial3D_faixa")
+
+[node name="Faixa3" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 3)
+size = Vector3(0.3, 0.02, 3.2)
+material = SubResource("StandardMaterial3D_faixa")
+
+[node name="Faixa4" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 9)
+size = Vector3(0.3, 0.02, 3.2)
+material = SubResource("StandardMaterial3D_faixa")
+
+[node name="ParedeNorte" type="CSGBox3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -16.5)
+use_collision = true
+size = Vector3(34, 5.5, 1)
 material = SubResource("StandardMaterial3D_parede")
 
 [node name="ParedeSul" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 16.5)
 use_collision = true
-size = Vector3(30, 5, 1)
+size = Vector3(34, 5.5, 1)
 material = SubResource("StandardMaterial3D_parede")
 
 [node name="ParedeLeste" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.75, 0)
 use_collision = true
-size = Vector3(1, 5, 30)
+size = Vector3(1, 5.5, 34)
 material = SubResource("StandardMaterial3D_parede")
 
 [node name="ParedeOeste" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2.75, 0)
 use_collision = true
-size = Vector3(1, 5, 30)
+size = Vector3(1, 5.5, 34)
 material = SubResource("StandardMaterial3D_parede")
 
-[node name="Caixa1" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.75, -4)
-use_collision = true
-size = Vector3(3, 1.5, 3)
-material = SubResource("StandardMaterial3D_caixa")
+[node name="Porta1" type="Node3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -15.9)
 
-[node name="Caixa2" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.75, -4)
-use_collision = true
-size = Vector3(3, 1.5, 3)
-material = SubResource("StandardMaterial3D_caixa")
+[node name="Moldura" type="CSGBox3D" parent="Mapa/Porta1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+size = Vector3(3.0, 3.5, 0.25)
+material = SubResource("StandardMaterial3D_moldura")
 
-[node name="Caixa3" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.6, 5)
-use_collision = true
-size = Vector3(2.5, 1.2, 2.5)
-material = SubResource("StandardMaterial3D_caixa")
-
-[node name="Caixa4" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.6, 5)
-use_collision = true
-size = Vector3(2.5, 1.2, 2.5)
-material = SubResource("StandardMaterial3D_caixa")
-
-[node name="Pilar1" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, 0)
-use_collision = true
-size = Vector3(1.5, 5, 1.5)
-material = SubResource("StandardMaterial3D_parede")
-
-[node name="Pilar2" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 0)
-use_collision = true
-size = Vector3(1.5, 5, 1.5)
-material = SubResource("StandardMaterial3D_parede")
-
-[node name="Porta1" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, -14.4)
-size = Vector3(2.4, 3.2, 0.3)
+[node name="Vao" type="CSGBox3D" parent="Mapa/Porta1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
+size = Vector3(2.4, 3.2, 0.2)
 material = SubResource("StandardMaterial3D_porta")
 
-[node name="Porta2" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, -14.4)
-size = Vector3(2.4, 3.2, 0.3)
+[node name="Beacon" type="MeshInstance3D" parent="Mapa/Porta1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0.16)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_beacon")
+mesh = SubResource("BoxMesh_beacon")
+
+[node name="LuzPorta" type="OmniLight3D" parent="Mapa/Porta1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.8)
+light_color = Color(1, 0.2, 0.15, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="Porta2" type="Node3D" parent="Mapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -15.9)
+
+[node name="Moldura" type="CSGBox3D" parent="Mapa/Porta2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+size = Vector3(3.0, 3.5, 0.25)
+material = SubResource("StandardMaterial3D_moldura")
+
+[node name="Vao" type="CSGBox3D" parent="Mapa/Porta2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
+size = Vector3(2.4, 3.2, 0.2)
 material = SubResource("StandardMaterial3D_porta")
 
-[node name="Porta3" type="CSGBox3D" parent="Mapa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 14.4)
-size = Vector3(2.4, 3.2, 0.3)
+[node name="Beacon" type="MeshInstance3D" parent="Mapa/Porta2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0.16)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_beacon")
+mesh = SubResource("BoxMesh_beacon")
+
+[node name="LuzPorta" type="OmniLight3D" parent="Mapa/Porta2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.8)
+light_color = Color(1, 0.2, 0.15, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="Porta3" type="Node3D" parent="Mapa"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 15.9)
+
+[node name="Moldura" type="CSGBox3D" parent="Mapa/Porta3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+size = Vector3(3.0, 3.5, 0.25)
+material = SubResource("StandardMaterial3D_moldura")
+
+[node name="Vao" type="CSGBox3D" parent="Mapa/Porta3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.08)
+size = Vector3(2.4, 3.2, 0.2)
 material = SubResource("StandardMaterial3D_porta")
+
+[node name="Beacon" type="MeshInstance3D" parent="Mapa/Porta3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0.16)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_beacon")
+mesh = SubResource("BoxMesh_beacon")
+
+[node name="LuzPorta" type="OmniLight3D" parent="Mapa/Porta3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.8)
+light_color = Color(1, 0.2, 0.15, 1)
+light_energy = 1.6
+omni_range = 6.0
+
+[node name="Postes" type="Node3D" parent="Mapa"]
+
+[node name="Poste1" parent="Mapa/Postes" instance=ExtResource("10_poste")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.2, 0.12, -7.5)
+sombra_ativa = true
+
+[node name="Poste2" parent="Mapa/Postes" instance=ExtResource("10_poste")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.2, 0.12, 7.5)
+piscar = true
+
+[node name="Poste3" parent="Mapa/Postes" instance=ExtResource("10_poste")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.2, 0.12, -7.5)
+
+[node name="Poste4" parent="Mapa/Postes" instance=ExtResource("10_poste")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.2, 0.12, 7.5)
+sombra_ativa = true
+
+[node name="Props" type="Node3D" parent="Mapa"]
+
+[node name="Pickup" parent="Mapa/Props" instance=ExtResource("18_pickup")]
+transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, -6.2, 0, -5.5)
+
+[node name="PickupCol" type="StaticBody3D" parent="Mapa/Props/Pickup"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Pickup/PickupCol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.15)
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="Container" parent="Mapa/Props" instance=ExtResource("19_container")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 7.2, 0, 5.5)
+
+[node name="ContainerCol" type="StaticBody3D" parent="Mapa/Props/Container"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Container/ContainerCol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_container")
+
+[node name="Barreira1" parent="Mapa/Props" instance=ExtResource("20_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5.5)
+
+[node name="Barreira1Col" type="StaticBody3D" parent="Mapa/Props/Barreira1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Barreira1/Barreira1Col"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_barreira")
+
+[node name="Barreira2" parent="Mapa/Props" instance=ExtResource("20_barrier")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -5.5, 0, 5.5)
+
+[node name="Barreira2Col" type="StaticBody3D" parent="Mapa/Props/Barreira2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Barreira2/Barreira2Col"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_barreira")
+
+[node name="Barril1" parent="Mapa/Props" instance=ExtResource("21_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -4.8)
+
+[node name="Barril1Col" type="StaticBody3D" parent="Mapa/Props/Barril1"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Barril1/Barril1Col"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+shape = SubResource("BoxShape3D_barril")
+
+[node name="Barril2" parent="Mapa/Props" instance=ExtResource("21_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0.12, -1.5)
+
+[node name="Barril2Col" type="StaticBody3D" parent="Mapa/Props/Barril2"]
+
+[node name="Shape" type="CollisionShape3D" parent="Mapa/Props/Barril2/Barril2Col"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+shape = SubResource("BoxShape3D_barril")
+
+[node name="Hidrante" parent="Mapa/Props" instance=ExtResource("22_hydrant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.12, -3.2)
+
+[node name="Cone1" parent="Mapa/Props" instance=ExtResource("23_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -6.2)
+
+[node name="Cone2" parent="Mapa/Props" instance=ExtResource("23_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, -4.8)
+
+[node name="Lixo1" parent="Mapa/Props" instance=ExtResource("24_trash")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.12, 2.5)
+
+[node name="Lixo2" parent="Mapa/Props" instance=ExtResource("24_trash")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0.12, 4.0)
+
+[node name="Predios" type="Node3D" parent="Mapa"]
+
+[node name="PredioN1" parent="Mapa/Predios" instance=ExtResource("11_ba")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, -14, 0, -24)
+
+[node name="PredioN2" parent="Mapa/Predios" instance=ExtResource("16_bsa")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, 0, 0, -26)
+
+[node name="PredioN3" parent="Mapa/Predios" instance=ExtResource("12_bb")]
+transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, 14, 0, -24)
+
+[node name="PredioS1" parent="Mapa/Predios" instance=ExtResource("13_bc")]
+transform = Transform3D(-11, 0, 0, 0, 11, 0, 0, 0, -11, -13, 0, 24)
+
+[node name="PredioS2" parent="Mapa/Predios" instance=ExtResource("17_bsb")]
+transform = Transform3D(-11, 0, 0, 0, 11, 0, 0, 0, -11, 2, 0, 27)
+
+[node name="PredioS3" parent="Mapa/Predios" instance=ExtResource("14_bd")]
+transform = Transform3D(-11, 0, 0, 0, 11, 0, 0, 0, -11, 15, 0, 24)
+
+[node name="PredioL1" parent="Mapa/Predios" instance=ExtResource("15_be")]
+transform = Transform3D(0, 0, -11, 0, 11, 0, 11, 0, 0, 24, 0, -10)
+
+[node name="PredioL2" parent="Mapa/Predios" instance=ExtResource("11_ba")]
+transform = Transform3D(0, 0, -11, 0, 11, 0, 11, 0, 0, 25, 0, 5)
+
+[node name="PredioO1" parent="Mapa/Predios" instance=ExtResource("12_bb")]
+transform = Transform3D(0, 0, 11, 0, 11, 0, -11, 0, 0, -24, 0, -8)
+
+[node name="PredioO2" parent="Mapa/Predios" instance=ExtResource("17_bsb")]
+transform = Transform3D(0, 0, 11, 0, 11, 0, -11, 0, 0, -25, 0, 8)
 
 [node name="player" parent="." instance=ExtResource("1_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="PontosLabel" type="Label" parent="HUD"]
+[node name="DamageFlash" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.08, 0.08, 0)
+
+[node name="ScoreCard" type="PanelContainer" parent="HUD"]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 220.0
-offset_bottom = 55.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-text = "Pontos: 0"
+offset_right = 210.0
+offset_bottom = 86.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
 
-[node name="VidaLabel" type="Label" parent="HUD"]
-offset_left = 20.0
-offset_top = 58.0
-offset_right = 220.0
-offset_bottom = 93.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 24
-text = "Vida: 100"
+[node name="VBox" type="VBoxContainer" parent="HUD/ScoreCard"]
+layout_mode = 2
+theme_override_constants/separation = 2
 
-[node name="ArmaLabel" type="Label" parent="HUD"]
-offset_left = 20.0
-offset_top = 96.0
-offset_right = 320.0
-offset_bottom = 131.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
+[node name="PontosLabel" type="Label" parent="HUD/ScoreCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
 theme_override_font_sizes/font_size = 20
-text = "Arma: Pistola [1/2/3]"
+text = "PONTOS: 0"
 
-[node name="OndaLabel" type="Label" parent="HUD"]
+[node name="HeadshotsLabel" type="Label" parent="HUD/ScoreCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "HEADSHOTS: 0"
+
+[node name="OndaCard" type="PanelContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 20.0
+offset_right = 210.0
+offset_bottom = 62.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="OndaLabel" type="Label" parent="HUD/OndaCard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "ONDA 1  |  RESTANTES: 5"
+horizontal_alignment = 1
+
+[node name="VidaCard" type="PanelContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = 130.0
-offset_right = 460.0
-offset_bottom = 165.0
+offset_top = -78.0
+offset_right = 250.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/VidaCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="VidaLabel" type="Label" parent="HUD/VidaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "HP  100 / 100"
+
+[node name="VidaBar" type="ProgressBar" parent="HUD/VidaCard/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ArmaCard" type="PanelContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -82.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_card")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ArmaCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ArmaLabel" type="Label" parent="HUD/ArmaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.25, 1)
+theme_override_font_sizes/font_size = 17
+text = "PISTOLA"
+horizontal_alignment = 2
+
+[node name="DicasLabel" type="Label" parent="HUD/ArmaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 12
+text = "[1/2/3] Armas | [RMB] Mirar"
+horizontal_alignment = 2
+
+[node name="Mira" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ponto" type="ColorRect" parent="HUD/Mira"]
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 1.5
+offset_bottom = 1.5
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Cima" type="ColorRect" parent="HUD/Mira"]
+offset_left = -1.0
+offset_top = -12.0
+offset_right = 1.0
+offset_bottom = -5.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Baixo" type="ColorRect" parent="HUD/Mira"]
+offset_left = -1.0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Esquerda" type="ColorRect" parent="HUD/Mira"]
+offset_left = -12.0
+offset_top = -1.0
+offset_right = -5.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Direita" type="ColorRect" parent="HUD/Mira"]
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 12.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Hitmarker" type="Control" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="H1" type="ColorRect" parent="HUD/Hitmarker"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = -4.0
+offset_bottom = -8.0
+rotation = 0.785398
+mouse_filter = 2
+
+[node name="H2" type="ColorRect" parent="HUD/Hitmarker"]
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 16.0
+offset_bottom = -8.0
+rotation = 2.35619
+mouse_filter = 2
+
+[node name="H3" type="ColorRect" parent="HUD/Hitmarker"]
+offset_left = -10.0
+offset_top = 10.0
+offset_right = -4.0
+offset_bottom = 12.0
+rotation = -0.785398
+mouse_filter = 2
+
+[node name="H4" type="ColorRect" parent="HUD/Hitmarker"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 16.0
+offset_bottom = 12.0
+rotation = -2.35619
+mouse_filter = 2
+
+[node name="HeadshotLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 20.0
+offset_right = 70.0
+offset_bottom = 44.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.15, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-text = "Onda: 1 | Restantes: 5"
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "HEADSHOT!"
+horizontal_alignment = 1
 
 [node name="PauseMenu" parent="HUD" instance=ExtResource("9_pause")]
 
@@ -193,49 +700,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = -60.0
-offset_right = 120.0
-offset_bottom = 60.0
+offset_left = -165.0
+offset_top = -125.0
+offset_right = 165.0
+offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_go_card")
 
 [node name="VBox" type="VBoxContainer" parent="HUD/GameOverPanel"]
 layout_mode = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Titulo" type="Label" parent="HUD/GameOverPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Você morreu!"
+theme_override_colors/font_color = Color(0.95, 0.28, 0.24, 1)
+theme_override_font_sizes/font_size = 30
+text = "VOCÊ MORREU"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="HUD/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pontos: 0
+Onda: 1
+Headshots: 0"
 horizontal_alignment = 1
 
 [node name="ReiniciarButton" type="Button" parent="HUD/GameOverPanel/VBox"]
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "Reiniciar"
 
-[node name="Mira" type="ColorRect" parent="HUD"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -2.0
-offset_top = -2.0
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="MenuButton" type="Button" parent="HUD/GameOverPanel/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "Menu Principal"
 
 [node name="Spawn1" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14.3)
 
 [node name="Spawn2" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -14.3)
 
 [node name="Spawn3" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.3)
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true

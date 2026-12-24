@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://eary0t5ijpu2"
-path="res://.godot/imported/pistola.glb-8bdc7d284bf6dadaba4221abe378343e.scn"
+uid="uid://wtuxci71oojd"
+path="res://.godot/imported/Container_Green.gltf-1a843e42798e9239e7ea874e4b25e1b3.scn"
 
 [deps]
 
-source_file="res://assets/weapons/meshes/pistola.glb"
-dest_files=["res://.godot/imported/pistola.glb-8bdc7d284bf6dadaba4221abe378343e.scn"]
+source_file="res://assets/city/Container_Green.gltf"
+dest_files=["res://.godot/imported/Container_Green.gltf-1a843e42798e9239e7ea874e4b25e1b3.scn"]
 
 [params]
 
@@ -39,7 +39,15 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Atlas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/textures/zombie_atlas.tres",
+"use_external/path": "res://assets/textures/zombie_atlas.tres"
+}
+}
+}
 gltf/naming_version=2
-gltf/embedded_image_handling=1
+gltf/embedded_image_handling=0
 gltf/texture_map_mode=1

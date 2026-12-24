@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6iuohb4dgyhg"
-path="res://.godot/imported/T_Hair_2_BaseColor_png.png-abbaeb09120c22fed31e40c79960de18.ctex"
+uid="uid://bd6cdpsosqylf"
+path="res://.godot/imported/zombie_atlas.png-ee33b867f1b80973d4b4adc8f53e4cb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/meshes/T_Hair_2_BaseColor_png.png"
-dest_files=["res://.godot/imported/T_Hair_2_BaseColor_png.png-abbaeb09120c22fed31e40c79960de18.ctex"]
+source_file="res://assets/textures/zombie_atlas.png"
+dest_files=["res://.godot/imported/zombie_atlas.png-ee33b867f1b80973d4b4adc8f53e4cb2.ctex"]
 
 [params]
 
