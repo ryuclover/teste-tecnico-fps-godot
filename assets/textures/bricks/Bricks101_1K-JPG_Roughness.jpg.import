@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uir2ynn04cq6"
-path.s3tc="res://.godot/imported/T_Superhero_Female_Roughness.png-811ab8d80ec9a6649ad36412af6fa929.s3tc.ctex"
+uid="uid://xmcaart3fv0o"
+path.s3tc="res://.godot/imported/Bricks101_1K-JPG_Roughness.jpg-56dea7767750966b7d7ab755fadd72e7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/personagens/T_Superhero_Female_Roughness.png"
-dest_files=["res://.godot/imported/T_Superhero_Female_Roughness.png-811ab8d80ec9a6649ad36412af6fa929.s3tc.ctex"]
+source_file="res://assets/textures/bricks/Bricks101_1K-JPG_Roughness.jpg"
+dest_files=["res://.godot/imported/Bricks101_1K-JPG_Roughness.jpg-56dea7767750966b7d7ab755fadd72e7.s3tc.ctex"]
 
 [params]
 

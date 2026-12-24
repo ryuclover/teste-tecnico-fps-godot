@@ -1,15 +1,25 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://characters/enemy/enemy.gd" id="1_enemy"]
-[ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Female_FullBody.gltf" id="2_modelo"]
+[ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Male_FullBody.gltf" id="2_modelo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+height = 1.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.28
 
 [node name="Inimigo" type="CharacterBody3D"]
 script = ExtResource("1_enemy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
 shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="HeadHitbox" type="Area3D" parent="." groups=["headshot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadHitbox"]
+shape = SubResource("SphereShape3D_head")
 
 [node name="Modelo" parent="." instance=ExtResource("2_modelo")]

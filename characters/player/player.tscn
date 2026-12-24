@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://b0b3m4vv7n4f1" path="res://characters/player/arma.gd" id="2_onrkg"]
 [ext_resource type="PackedScene" path="res://assets/characters/meshes/Superhero_Male_FullBody.gltf" id="3_modelo"]
 [ext_resource type="AudioStream" path="res://assets/sfxs/gunshot.ogg" id="4_som"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/pistola.glb" id="5_pistola"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/submetralhadora.glb" id="6_smg"]
+[ext_resource type="PackedScene" path="res://assets/weapons/meshes/shotgun.glb" id="7_shotgun"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fdm2o"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_fdm2o"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_3c2fn"]
 
@@ -25,16 +26,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.25)
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=2135099650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004693985, -2.3841858e-07, -0.020920217)
 
-[node name="arma" type="MeshInstance3D" parent="head/Camera3D" unique_id=537525227]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 0.25, -0.20000005, -0.45)
-mesh = SubResource("BoxMesh_fdm2o")
+[node name="arma" type="Node3D" parent="head/Camera3D" unique_id=537525227 node_paths=PackedStringArray("raycast", "tiro", "dono")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.25, -0.22, -0.5)
 script = ExtResource("2_onrkg")
+raycast = NodePath("../RayCast3D")
+tiro = NodePath("../RayCast3D/tiro")
+dono = NodePath("../../..")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="head/Camera3D/arma"]
 stream = ExtResource("4_som")
 
+[node name="Pistola" parent="head/Camera3D/arma" instance=ExtResource("5_pistola")]
+
+[node name="Submetralhadora" parent="head/Camera3D/arma" instance=ExtResource("6_smg")]
+visible = false
+
+[node name="Shotgun" parent="head/Camera3D/arma" instance=ExtResource("7_shotgun")]
+visible = false
+
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=403927185]
 target_position = Vector3(0, 0, -50)
+collide_with_areas = true
 
 [node name="tiro" type="MeshInstance3D" parent="head/Camera3D/RayCast3D" unique_id=223540677]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 50, 0.25, -0.2, -25.7)
